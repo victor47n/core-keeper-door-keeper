@@ -1,0 +1,120 @@
+# Publicando o Auto Doors & Gates
+
+## 0. Antes de tudo: testar no jogo
+Publicado e testado no jogo 1.3.1. Repita o teste depois de cada mudança no código.
+
+1. Rode `dotnet build tools/Check.csproj` para ver se o código ainda compila contra as DLLs do jogo.
+2. Copie a pasta `mod/` para `CoreKeeper_Data\StreamingAssets\Mods\AutoDoor` e abra o jogo (mods locais não passam pela checagem de versão).
+   Desinscreva-se do item da Steam antes, para não rodar duas cópias.
+3. Ande até uma porta de madeira e até uma porteira de cerca. Elas devem abrir a cerca de 1 bloco de distância e fechar quando você se afastar.
+4. Se algo falhar, veja o `Player.log` (em `%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\`). Ele deve ter as linhas `[AutoDoors] Loaded v1.3` e `Auto doors active on the server world`.
+
+Antes de testar a versão publicada, apague a pasta `StreamingAssets\Mods\AutoDoor`. Assim não rodam duas cópias do mod ao mesmo tempo.
+
+## Arquivos
+| Arquivo | Para quê |
+|---|---|
+| `mod/` | Conteúdo do mod enviado para a Steam |
+| `dist/AutoDoorsAndGates-<versão>.zip` | O mesmo conteúdo zipado, para o passo 4 do mod.io. Gere com `.\tools\build-modio-zip.ps1` |
+| `publishing/cover.png` | Capa: 1280×720, abaixo de 1 MB (limite da Steam) e em 16:9 (pedido do mod.io) |
+| `publishing/upload-config.json` | Campos do envio à Steam, lidos pelo PugModUploader |
+
+---
+
+## mod.io
+Endereço: https://mod.io/g/corekeeper/m/add
+
+### Passo 1: Mod profile
+| Campo | Valor |
+|---|---|
+| Mod name | `Auto Doors & Gates` |
+| Mod listing image | `publishing/cover.png` |
+| Summary | (abaixo) |
+| Homepage | em branco, ou o link da página da Steam depois de publicar |
+| Profile URL | `https://mod.io/g/corekeeper/m/auto-doors-and-gates` |
+| Allow comments / Allow to be added to collections | deixe marcados |
+| Description | (abaixo) |
+| Game Version | **1.3.1** |
+| Type | **Quality of Life** |
+| Application Type | **Server** (só quem hospeda precisa do mod) |
+| Access Type | **Script** (não use "Elevated Access": o mod não precisa dela) |
+| Mod visibility | **Private** até testar a versão baixada do mod.io; depois mude para Public |
+
+**Summary** (cole como está):
+
+```
+Doors and fence gates open by themselves when you walk up to them and close once everyone has left. Works with Core Keeper 1.3.1. Only the host or server needs the mod.
+```
+
+**Description** (cole no editor de texto do mod.io):
+
+```
+Doors and fence gates open automatically when you walk up to them, and close again once everyone has walked away.
+
+Auto Doors & Gates is a rewrite based on the original AutoDoor mod. The host or server opens and closes the doors, so every player sees the same thing.
+
+Features
+- Works on every door and fence gate you can open by hand.
+- Electrical doors and gates, locked or key doors, and doors that block interaction are left alone.
+- A door closes once nobody is near it anymore. Doors that nobody walks past are left as they are.
+- Works in single-player, when hosting, and on dedicated servers.
+- Only the host or server needs the mod. Friends joining your world do not.
+
+Configuration
+After the first launch, edit mods/AutoDoors/cfg-dist.json in your Core Keeper save folder. The "value" field is the squared distance that opens a door. The default is 0.95, about one tile. Changes are picked up within a few seconds.
+
+Compatibility
+- Do not use together with the original AutoDoor.
+- After a game update, check that the mod lists the new version before reporting issues.
+
+Credits
+Based on the original AutoDoor mod (https://mod.io/g/corekeeper/m/autodoors). All credit for the idea goes to its author.
+```
+
+No editor, deixe "Features", "Configuration", "Compatibility" e "Credits" como Heading 2, se quiser.
+
+### Passo 2: Add media
+Opcional: prints do jogo mostrando a porta aberta.
+
+### Passo 3: Dependencies
+Nenhuma.
+
+### Passo 4: Upload file(s)
+| Campo | Valor |
+|---|---|
+| Arquivo | `dist/AutoDoorsAndGates-1.3.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
+| Version | `1.3` |
+| Changelog | `First release. Works with Core Keeper 1.3.1.` |
+
+---
+
+## Steam Workshop
+Na Steam, os campos ficam no `upload-config.json`, e o envio é feito pelo programa oficial do SDK:
+
+| Campo | Valor |
+|---|---|
+| Title | `Auto Doors & Gates` |
+| Description | a mesma do mod.io, já formatada para a Steam |
+| Preview | `publishing/cover.png` |
+| Tags | `Script`, `Quality of Life`, `Server`, `1.3.1` |
+| Visibility | `Public` (já publicado e testado; se voltar para `Private`, o próximo envio esconde o mod) |
+
+### Passo a passo
+1. Deixe a Steam aberta e logada na conta que tem Core Keeper.
+2. Baixe `PugModUploader.exe` e `steam_api64.dll` de
+   https://github.com/Pugstorm/CoreKeeperModSDK/tree/main/PugModUploader/dist/win
+   e coloque os dois na mesma pasta.
+3. Na raiz do repositório, rode:
+   ```powershell
+   .\tools\upload-steam.ps1 -UploaderDir "<pasta do PugModUploader>"
+   ```
+4. Se der certo, aparece `SUCCESS_FILE_ID:<número>`. Guarde o número e troque `"FileId": 0` por ele no `upload-config.json`. Sem isso, o próximo envio cria um item novo.
+   > Já enviado: item **3850340728** (`"FileId": 3850340728` gravado no config). Próximos envios atualizam esse item.
+5. Abra `https://steamcommunity.com/sharedfiles/filedetails/?id=3850340728` e aceite o acordo do Workshop, se a página pedir.
+6. Inscreva-se no item, abra o jogo e teste.
+7. Funcionando, mude a visibilidade para **Public**, pela página ou com `"Visibility": "Public"` e outro envio.
+
+## A cada atualização do jogo
+1. Teste o mod na versão nova.
+2. Adicione a tag da versão nova: em `Tags` no `publishing/upload-config.json` e reenvie; no mod.io, marque a versão em Game Version.
+3. Se precisar mudar o código, aumente a versão no `ModManifest.json` e no `MOD_VERSION` do `AutoDoorMod.cs`, gere um zip novo e envie.

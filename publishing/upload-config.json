@@ -1,0 +1,17 @@
+{
+    "AppId": 1621690,
+    "FileId": 3850340728,
+    "ContentPath": "mod",
+    "PreviewPath": "publishing/cover.png",
+    "Title": "Auto Doors & Gates",
+    "Description": "Doors and fence gates open automatically when you walk up to them, and close again once everyone has walked away.\n\nAuto Doors & Gates is a rewrite based on the original AutoDoor mod. The host or server opens and closes the doors, so every player sees the same thing.\n\n[h2]Features[/h2]\n[list]\n[*]Works on every door and fence gate you can open by hand.\n[*]Electrical doors and gates, locked or key doors, and doors that block interaction are left alone.\n[*]A door closes once nobody is near it anymore. Doors that nobody walks past are left as they are.\n[*]Works in single-player, when hosting, and on dedicated servers.\n[*]Only the host or server needs the mod. Friends joining your world do not.\n[/list]\n\n[h2]Configuration[/h2]\nAfter the first launch, edit [i]mods/AutoDoors/cfg-dist.json[/i] in your Core Keeper save folder. The [i]value[/i] field is the squared distance that opens a door. The default is 0.95, about one tile. Changes are picked up within a few seconds.\n\n[h2]Compatibility[/h2]\n[list]\n[*]Do not use together with the original AutoDoor.\n[*]After a game update, check that the mod lists the new version before reporting issues.\n[/list]\n\n[h2]Also on mod.io[/h2]\n[url=https://mod.io/g/corekeeper/m/auto-doors-and-gates]Auto Doors & Gates on mod.io[/url]\n\n[h2]Credits[/h2]\nBased on the original [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3680165412]AutoDoor[/url] mod. All credit for the idea goes to its author.",
+    "Visibility": "Public",
+    "Tags": [
+        "Script",
+        "Quality of Life",
+        "Server",
+        "1.3.1"
+    ],
+    "AdditionalImages": [],
+    "YouTubeVideos": []
+}

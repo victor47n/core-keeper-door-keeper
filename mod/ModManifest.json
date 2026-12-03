@@ -1,0 +1,18 @@
+{
+    "guid": "bae882f1ae364e7fa4cde883dc570f8f",
+    "name": "AutoDoorsAndGates",
+    "version": "1.3",
+    "displayName": "Auto Doors & Gates",
+    "skipSafetyChecks": false,
+    "disableScripts": false,
+    "accessesExtraAssemblies": true,
+    "disableHarmonyPatching": true,
+    "requiredOn": 2,
+    "files": [
+        {
+            "path": "Scripts/AutoDoorMod.cs",
+            "guid": "be641cdf502f479f8818af77e50fc838"
+        }
+    ],
+    "dependencies": []
+}

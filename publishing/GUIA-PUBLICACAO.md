@@ -1,6 +1,6 @@
 # Publicando o Door Keeper
 
-O mod se chamava "Auto Doors & Gates" até a 1.3. O item da Steam (3850340728), o GUID do mod e a pasta de configuração (`mods/AutoDoors/`) continuam os mesmos depois da troca de nome.
+O mod se chamava "Auto Doors & Gates" até a 1.3. O item da Steam (3850340728) e o GUID do mod continuam os mesmos depois da troca de nome. A pasta de configuração passou de `mods/AutoDoors/` para `mods/DoorKeeper/`.
 
 ## 0. Antes de tudo: testar no jogo
 Publicado e testado no jogo 1.3.1. Repita o teste depois de cada mudança no código.
@@ -69,7 +69,7 @@ Who needs the mod
 - Players who join can play without it. Installing it too makes doors respond faster for them online. The mod is never required to join a world.
 
 Configuration
-After the first launch, all settings are in one file, mods/AutoDoors/cfg-settings.json in your Core Keeper save folder (the folder keeps the mod's earlier name). Edit the fields inside "value"; changes are picked up within a few seconds.
+After the first launch, all settings are in one file, mods/DoorKeeper/cfg-settings.json in your Core Keeper save folder. Edit the fields inside "value"; changes are picked up within a few seconds.
 - openDistance (default 1.5): distance in tiles that opens a door.
 - closeDelay (default 0.25): seconds a door waits before closing.
 - doors (default true): open doors automatically.
@@ -98,7 +98,7 @@ Nenhuma.
 |---|---|
 | Arquivo | `dist/DoorKeeper-1.4.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
 | Version | `1.4` |
-| Changelog | `Renamed to Door Keeper (formerly Auto Doors & Gates). Smoother online play: doors open ahead of walking players, and players who join can install the mod for faster door sync. Manual door use always wins. Gates close right behind you. Doors left open when the game stopped are closed on load. All settings are now in one file, cfg-settings.json (openDistance, closeDelay, doors, gates, onlyWhenWalking). The old cfg-dist.json is no longer used.` |
+| Changelog | `Renamed to Door Keeper (formerly Auto Doors & Gates). Smoother online play: doors open ahead of walking players, and players who join can install the mod for faster door sync. Manual door use always wins. Gates close right behind you. Doors left open when the game stopped are closed on load. All settings are now in one file, mods/DoorKeeper/cfg-settings.json (openDistance, closeDelay, doors, gates, onlyWhenWalking). The old mods/AutoDoors/cfg-dist.json is no longer used.` |
 
 ---
 

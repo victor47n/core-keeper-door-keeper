@@ -23,7 +23,7 @@ This is about the doors and gates you normally open by hand. The game's powered 
 - **Players who join** can play without it. Installing it too makes doors respond faster for them online (see How it works). The mod is never required to join a world.
 
 ## Configuration
-After the first launch, all settings are in one file, `mods/AutoDoors/cfg-settings.json` in your Core Keeper save folder (the folder keeps the mod's earlier name). Edit the fields inside `"value"`; changes are picked up within a few seconds. A missing or invalid setting falls back to its default.
+After the first launch, all settings are in one file, `mods/DoorKeeper/cfg-settings.json` in your Core Keeper save folder. Edit the fields inside `"value"`; changes are picked up within a few seconds. A missing or invalid setting falls back to its default.
 
 ```json
 "value": {

@@ -46,10 +46,8 @@ using Object = UnityEngine.Object;
 
 public class AutoDoorMod : IMod
 {
+    // Also the config folder name: <game config>/mods/DoorKeeper/.
     public const string MOD_NAME = "DoorKeeper";
-    // Config folder under <game config>/mods/. Kept from the earlier names so existing
-    // settings and per-world files keep working after the rename.
-    public const string CONFIG_FOLDER = "AutoDoors";
     public const string MOD_VERSION = "1.4";
 
     private World _registeredWorld;
@@ -152,7 +150,7 @@ public class AutoDoorMod : IMod
     }
 }
 
-// All settings live in one file: <game config>/mods/AutoDoors/cfg-settings.json, inside "value".
+// All settings live in one file: <game config>/mods/DoorKeeper/cfg-settings.json, inside "value".
 // The file is re-read every few seconds, so changes apply without restarting the game.
 // A missing or invalid setting falls back to its default; the rest of the file still applies.
 [System.Serializable]
@@ -191,7 +189,7 @@ public static class AutoDoorConfig
         {
             if (_entry == null)
             {
-                _entry = API.Config.Register(AutoDoorMod.CONFIG_FOLDER, Section,
+                _entry = API.Config.Register(AutoDoorMod.MOD_NAME, Section,
                     "Door Keeper settings. Edit the fields inside \"value\": " +
                     "openDistance = tiles from a door that open it (default 1.5); " +
                     "closeDelay = seconds a door waits before closing (default 0.25); " +
@@ -776,7 +774,7 @@ public class AutoDoorServerSystem : SystemBase
         _worldEntryResolved = true;
         try
         {
-            _worldEntry = API.Config.Register(AutoDoorMod.CONFIG_FOLDER, WorldsSection,
+            _worldEntry = API.Config.Register(AutoDoorMod.MOD_NAME, WorldsSection,
                 "Doors and gates Door Keeper was holding open in this world when it was last running. They are closed again when the world loads. Safe to delete.",
                 serverGuid.Value.ToString(), "");
             _lastPersisted = _worldEntry.Value ?? "";

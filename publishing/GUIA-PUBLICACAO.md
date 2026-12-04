@@ -111,7 +111,7 @@ Na Steam, os campos ficam no `upload-config.json`, e o envio é feito pelo progr
 | Description | a mesma do mod.io, já formatada para a Steam |
 | Preview | `publishing/cover.jpg` |
 | Tags | `Script`, `Quality of Life`, `Server`, `1.3.1` |
-| Visibility | `Private` por enquanto; troque para `Public` quando a 1.4 for aprovada (com `Private`, o envio esconde o mod) |
+| Visibility | `Public` (se voltar para `Private`, o próximo envio esconde o mod) |
 
 ### Passo a passo
 1. Deixe a Steam aberta e logada na conta que tem Core Keeper.

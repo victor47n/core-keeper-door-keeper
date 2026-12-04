@@ -9,16 +9,44 @@ A [Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/) mod. Do
 
 ## Features
 - Works on every door and fence gate you can open by hand.
+- Doors open ahead of you while you walk, so you never bump into a closed door, even when playing online.
+- A door closes once everyone has walked away. Fence gates close right behind you, so animals have little time to escape.
+- Opening or closing a door by hand always wins: the mod leaves that door alone until everyone has walked away.
+- Doors left open because the game was closed while you stood in a doorway are closed again the next time the world loads.
 - Electrical doors and gates, locked or key doors, and doors that block interaction are left alone.
-- A door closes once nobody is near it anymore. Doors that nobody walks past are left as they are.
 - Works in single-player, when hosting, and on dedicated servers.
-- Only the host or server needs the mod. Friends joining your world do not.
+
+## Who needs the mod
+- **The host or dedicated server** needs it: that is where doors are opened and closed.
+- **Players who join** can play without it. Installing it too makes doors respond faster for them online (see How it works). The mod is never required to join a world.
 
 ## Configuration
-After the first launch, edit `mods/AutoDoors/cfg-dist.json` in your Core Keeper save folder. The `value` field is the squared distance that opens a door. The default is `0.95`, about one tile. Changes are picked up within a few seconds.
+After the first launch, all settings are in one file, `mods/AutoDoors/cfg-settings.json` in your Core Keeper save folder. Edit the fields inside `"value"`; changes are picked up within a few seconds. A missing or invalid setting falls back to its default.
+
+```json
+"value": {
+    "openDistance": 1.5,
+    "closeDelay": 0.25,
+    "doors": true,
+    "gates": true,
+    "onlyWhenWalking": false
+}
+```
+
+| Setting | Default | What it does |
+|---|---|---|
+| `openDistance` | `1.5` | Distance in tiles that opens a door. Doors also open early for players walking towards them. |
+| `closeDelay` | `0.25` | Seconds a door waits, after everyone has walked away, before closing. |
+| `doors` | `true` | Open doors automatically. |
+| `gates` | `true` | Open fence gates automatically. |
+| `onlyWhenWalking` | `false` | Only open for players walking into a door, not for players standing next to it. |
+
+The `worlds-<id>.json` files in the same folder remember which doors the mod was holding open in each world. They are safe to delete.
 
 ## How it works
-The mod adds a system to the server world that checks, every frame, which players are near each door or gate and sets the door's `ObjectDataCD.variation` (0/1 horizontal closed/open, 2/3 vertical closed/open). The server replicates the change to every client, the same way the vanilla "use door" interaction does.
+The mod adds a system to the server world that checks, 20 times a second, which players are near each door or gate and sets the door's `ObjectDataCD.variation` (0/1 horizontal closed/open, 2/3 vertical closed/open). The server replicates the change to every client, the same way the vanilla "use door" interaction does. Door positions are indexed in a grid, so only doors near a player are checked.
+
+A player who joins over the network sees the door change only after a round trip to the host. To hide that delay, the server opens doors along the path a player is about to walk (from their recent speed). Players who also have the mod get a second fix: their client marks doors around them as recently used, the same marker the game sets when you click a door, so the game applies the server's open/close as soon as it arrives instead of after its usual interpolation delay.
 
 The code is plain `EntityQuery`/`EntityManager` (no `Entities.ForEach` or `SystemAPI`), so it needs no Unity source generation: the game compiles `mod/Scripts/AutoDoorMod.cs` at load time.
 
@@ -49,8 +77,12 @@ dotnet build tools/Check.csproj
 
 After a game update, add the new game version to `Tags` in `publishing/upload-config.json` (the Workshop only loads mods tagged with the current version) and to Game Version on mod.io.
 
+## Compatibility
+Do not use together with the original AutoDoor or with [Seamless Doors](https://mod.io/g/corekeeper/m/quietdoors): they would both control the same doors.
+
 ## Credits
 Based on the original [AutoDoor](https://mod.io/g/corekeeper/m/autodoors) mod. All credit for the idea goes to its author.
+Thanks to [Seamless Doors](https://mod.io/g/corekeeper/m/quietdoors) for the idea of marking nearby doors on the client to sync them faster.
 
 ## License
 [MIT](LICENSE)

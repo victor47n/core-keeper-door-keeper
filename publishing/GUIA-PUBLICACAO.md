@@ -43,7 +43,7 @@ Endereço: https://mod.io/g/corekeeper/m/add
 **Summary** (cole como está):
 
 ```
-Doors and fence gates open by themselves when you walk up to them and close once everyone has left. Works with Core Keeper 1.3.1. Only the host or server needs the mod.
+Doors and fence gates open by themselves when you walk up to them and close once everyone has left. Works with Core Keeper 1.3.1. Only the host or server needs the mod; players who join can install it too for smoother doors online.
 ```
 
 **Description** (cole no editor de texto do mod.io):
@@ -55,23 +55,35 @@ Auto Doors & Gates is a rewrite based on the original AutoDoor mod. The host or 
 
 Features
 - Works on every door and fence gate you can open by hand.
+- Doors open ahead of you while you walk, so you never bump into a closed door, even when playing online.
+- A door closes once everyone has walked away. Fence gates close right behind you, so animals have little time to escape.
+- Opening or closing a door by hand always wins: the mod leaves that door alone until everyone has walked away.
+- Doors left open because the game was closed while you stood in a doorway are closed again the next time the world loads.
 - Electrical doors and gates, locked or key doors, and doors that block interaction are left alone.
-- A door closes once nobody is near it anymore. Doors that nobody walks past are left as they are.
 - Works in single-player, when hosting, and on dedicated servers.
-- Only the host or server needs the mod. Friends joining your world do not.
+
+Who needs the mod
+- The host or dedicated server needs it.
+- Players who join can play without it. Installing it too makes doors respond faster for them online. The mod is never required to join a world.
 
 Configuration
-After the first launch, edit mods/AutoDoors/cfg-dist.json in your Core Keeper save folder. The "value" field is the squared distance that opens a door. The default is 0.95, about one tile. Changes are picked up within a few seconds.
+After the first launch, all settings are in one file, mods/AutoDoors/cfg-settings.json in your Core Keeper save folder. Edit the fields inside "value"; changes are picked up within a few seconds.
+- openDistance (default 1.5): distance in tiles that opens a door.
+- closeDelay (default 0.25): seconds a door waits before closing.
+- doors (default true): open doors automatically.
+- gates (default true): open fence gates automatically.
+- onlyWhenWalking (default false): only open for players walking into a door, not for players standing next to it.
 
 Compatibility
-- Do not use together with the original AutoDoor.
+- Do not use together with the original AutoDoor or with Seamless Doors: they would both control the same doors.
 - After a game update, check that the mod lists the new version before reporting issues.
 
 Credits
 Based on the original AutoDoor mod (https://mod.io/g/corekeeper/m/autodoors). All credit for the idea goes to its author.
+Thanks to Seamless Doors (https://mod.io/g/corekeeper/m/quietdoors) for the idea of marking nearby doors on the client to sync them faster.
 ```
 
-No editor, deixe "Features", "Configuration", "Compatibility" e "Credits" como Heading 2, se quiser.
+No editor, deixe "Features", "Who needs the mod", "Configuration", "Compatibility" e "Credits" como Heading 2, se quiser.
 
 ### Passo 2: Add media
 Opcional: prints do jogo mostrando a porta aberta.
@@ -82,9 +94,9 @@ Nenhuma.
 ### Passo 4: Upload file(s)
 | Campo | Valor |
 |---|---|
-| Arquivo | `dist/AutoDoorsAndGates-1.3.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
-| Version | `1.3` |
-| Changelog | `First release. Works with Core Keeper 1.3.1.` |
+| Arquivo | `dist/AutoDoorsAndGates-1.4.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
+| Version | `1.4` |
+| Changelog | `Smoother online play: doors open ahead of walking players, and players who join can install the mod for faster door sync. Manual door use always wins. Gates close right behind you. Doors left open when the game stopped are closed on load. All settings are now in one file, cfg-settings.json (openDistance, closeDelay, doors, gates, onlyWhenWalking). The old cfg-dist.json is no longer used.` |
 
 ---
 

@@ -98,7 +98,7 @@ Nenhuma.
 |---|---|
 | Arquivo | `dist/DoorKeeper-1.4.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
 | Version | `1.4` |
-| Changelog | `Renamed to Door Keeper (formerly Auto Doors & Gates). Smoother online play: doors open ahead of walking players, and players who join can install the mod for faster door sync. Manual door use always wins. Gates close right behind you. Doors left open when the game stopped are closed on load. All settings are now in one file, mods/DoorKeeper/cfg-settings.json (openDistance, closeDelay, doors, gates, onlyWhenWalking). The old mods/AutoDoors/cfg-dist.json is no longer used.` |
+| Changelog | a seção da versão no `CHANGELOG.md`, começando com a linha `Door Keeper <versão> (Core Keeper <versão do jogo>)` e com os itens em lista (`- `) |
 
 ---
 
@@ -131,4 +131,4 @@ Na Steam, os campos ficam no `upload-config.json`, e o envio é feito pelo progr
 ## A cada atualização do jogo
 1. Teste o mod na versão nova.
 2. Adicione a tag da versão nova: em `Tags` no `publishing/upload-config.json` e reenvie; no mod.io, marque a versão em Game Version.
-3. Se precisar mudar o código, aumente a versão no `ModManifest.json` e no `MOD_VERSION` do `AutoDoorMod.cs`, gere um zip novo e envie.
+3. Se precisar mudar o código, aumente a versão no `ModManifest.json` e no `MOD_VERSION` do `AutoDoorMod.cs`, escreva a versão nova no `CHANGELOG.md`, gere um zip novo e envie.

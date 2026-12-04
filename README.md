@@ -56,6 +56,7 @@ The code is plain `EntityQuery`/`EntityManager` (no `Entities.ForEach` or `Syste
 | Path | What it is |
 |---|---|
 | `mod/` | The mod itself (`ModManifest.json` + `Scripts/`). This folder is what gets uploaded. |
+| `CHANGELOG.md` | What changed in each version |
 | `publishing/upload-config.json` | Steam Workshop fields for the official PugModUploader |
 | `publishing/cover.jpg` | Cover image (1280×720, under 1 MiB) |
 | `publishing/GUIA-PUBLICACAO.md` | Publishing guide (Portuguese) |

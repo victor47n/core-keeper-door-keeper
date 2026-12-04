@@ -18,7 +18,7 @@ Antes de testar a versão publicada, apague a pasta `StreamingAssets\Mods\DoorKe
 |---|---|
 | `mod/` | Conteúdo do mod enviado para a Steam |
 | `dist/DoorKeeper-<versão>.zip` | O mesmo conteúdo zipado, para o passo 4 do mod.io. Gere com `.\tools\build-modio-zip.ps1` |
-| `publishing/cover.png` | Capa: 1280×720, abaixo de 1 MB (limite da Steam) e em 16:9 (pedido do mod.io) |
+| `publishing/cover.jpg` | Capa: 1280×720, abaixo de 1 MB (limite da Steam) e em 16:9 (pedido do mod.io) |
 | `publishing/upload-config.json` | Campos do envio à Steam, lidos pelo PugModUploader |
 
 ---
@@ -30,7 +30,7 @@ Endereço: https://mod.io/g/corekeeper/m/add
 | Campo | Valor |
 |---|---|
 | Mod name | `Door Keeper` |
-| Mod listing image | `publishing/cover.png` |
+| Mod listing image | `publishing/cover.jpg` |
 | Summary | (abaixo) |
 | Homepage | em branco, ou o link da página da Steam depois de publicar |
 | Profile URL | `https://mod.io/g/corekeeper/m/door-keeper` (troque o antigo `auto-doors-and-gates`; os links no README e na descrição da Steam já apontam para este) |
@@ -109,7 +109,7 @@ Na Steam, os campos ficam no `upload-config.json`, e o envio é feito pelo progr
 |---|---|
 | Title | `Door Keeper` |
 | Description | a mesma do mod.io, já formatada para a Steam |
-| Preview | `publishing/cover.png` |
+| Preview | `publishing/cover.jpg` |
 | Tags | `Script`, `Quality of Life`, `Server`, `1.3.1` |
 | Visibility | `Private` por enquanto; troque para `Public` quando a 1.4 for aprovada (com `Private`, o envio esconde o mod) |
 

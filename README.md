@@ -1,6 +1,6 @@
 # Door Keeper
 
-![Door Keeper](publishing/cover.png)
+![Door Keeper](publishing/cover.jpg)
 
 Hands-free doors and fence gates for [Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/). Your doors open as you walk up to them and close again once everyone has walked away, so you never stop at a door again. Formerly called Auto Doors & Gates.
 
@@ -57,7 +57,7 @@ The code is plain `EntityQuery`/`EntityManager` (no `Entities.ForEach` or `Syste
 |---|---|
 | `mod/` | The mod itself (`ModManifest.json` + `Scripts/`). This folder is what gets uploaded. |
 | `publishing/upload-config.json` | Steam Workshop fields for the official PugModUploader |
-| `publishing/cover.png` | Cover image (1280×720, under 1 MiB) |
+| `publishing/cover.jpg` | Cover image (1280×720, under 1 MiB) |
 | `publishing/GUIA-PUBLICACAO.md` | Publishing guide (Portuguese) |
 | `tools/Check.csproj` | Compile check against the game's DLLs |
 | `tools/build-modio-zip.ps1` | Builds `dist/DoorKeeper-<version>.zip` for mod.io |

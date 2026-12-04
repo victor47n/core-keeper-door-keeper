@@ -1,6 +1,6 @@
 <#
 Builds the zip uploaded to mod.io: ModManifest.json and Scripts/ at the root of the zip.
-Usage: .\tools\build-modio-zip.ps1   ->  dist\AutoDoorsAndGates-<version>.zip
+Usage: .\tools\build-modio-zip.ps1   ->  dist\DoorKeeper-<version>.zip
 #>
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path -Parent $PSScriptRoot
@@ -9,7 +9,7 @@ $version = (Get-Content -Raw (Join-Path $mod 'ModManifest.json') | ConvertFrom-J
 
 $dist = Join-Path $repo 'dist'
 New-Item -ItemType Directory -Force $dist | Out-Null
-$zip = Join-Path $dist "AutoDoorsAndGates-$version.zip"
+$zip = Join-Path $dist "DoorKeeper-$version.zip"
 if (Test-Path $zip) { Remove-Item $zip }
 
 # Not Compress-Archive: Windows PowerShell 5 writes "\" in entry names, which breaks on Linux servers.

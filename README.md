@@ -1,11 +1,13 @@
-# Auto Doors & Gates
+# Door Keeper
 
-![Auto Doors & Gates](publishing/cover.png)
+![Door Keeper](publishing/cover.png)
 
-A [Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/) mod. Doors and fence gates open automatically when you walk up to them, and close again once everyone has walked away.
+Hands-free doors and fence gates for [Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/). Your doors open as you walk up to them and close again once everyone has walked away, so you never stop at a door again. Formerly called Auto Doors & Gates.
+
+This is about the doors and gates you normally open by hand. The game's powered Electrical Door is not touched.
 
 - **Steam Workshop:** https://steamcommunity.com/sharedfiles/filedetails/?id=3850340728
-- **mod.io:** https://mod.io/g/corekeeper/m/auto-doors-and-gates
+- **mod.io:** https://mod.io/g/corekeeper/m/door-keeper
 
 ## Features
 - Works on every door and fence gate you can open by hand.
@@ -21,7 +23,7 @@ A [Core Keeper](https://store.steampowered.com/app/1621690/Core_Keeper/) mod. Do
 - **Players who join** can play without it. Installing it too makes doors respond faster for them online (see How it works). The mod is never required to join a world.
 
 ## Configuration
-After the first launch, all settings are in one file, `mods/AutoDoors/cfg-settings.json` in your Core Keeper save folder. Edit the fields inside `"value"`; changes are picked up within a few seconds. A missing or invalid setting falls back to its default.
+After the first launch, all settings are in one file, `mods/AutoDoors/cfg-settings.json` in your Core Keeper save folder (the folder keeps the mod's earlier name). Edit the fields inside `"value"`; changes are picked up within a few seconds. A missing or invalid setting falls back to its default.
 
 ```json
 "value": {
@@ -58,11 +60,11 @@ The code is plain `EntityQuery`/`EntityManager` (no `Entities.ForEach` or `Syste
 | `publishing/cover.png` | Cover image (1280×720, under 1 MiB) |
 | `publishing/GUIA-PUBLICACAO.md` | Publishing guide (Portuguese) |
 | `tools/Check.csproj` | Compile check against the game's DLLs |
-| `tools/build-modio-zip.ps1` | Builds `dist/AutoDoorsAndGates-<version>.zip` for mod.io |
+| `tools/build-modio-zip.ps1` | Builds `dist/DoorKeeper-<version>.zip` for mod.io |
 | `tools/upload-steam.ps1` | Uploads to the Steam Workshop with PugModUploader |
 
 ## Development
-Test locally by copying `mod/` to `<Core Keeper>/CoreKeeper_Data/StreamingAssets/Mods/AutoDoor` (local mods skip the version check). Remove it again before testing the Workshop version.
+Test locally by copying `mod/` to `<Core Keeper>/CoreKeeper_Data/StreamingAssets/Mods/DoorKeeper` (local mods skip the version check). Remove it again before testing the Workshop version.
 
 ```powershell
 # Check that the code still compiles after a game update

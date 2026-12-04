@@ -22,7 +22,7 @@ $config = Get-Content -Raw -Encoding UTF8 (Join-Path $repo 'publishing\upload-co
 $config.ContentPath = (Resolve-Path (Join-Path $repo $config.ContentPath)).Path
 $config.PreviewPath = (Resolve-Path (Join-Path $repo $config.PreviewPath)).Path
 
-$tempConfig = Join-Path ([IO.Path]::GetTempPath()) 'auto-doors-upload-config.json'
+$tempConfig = Join-Path ([IO.Path]::GetTempPath()) 'door-keeper-upload-config.json'
 [IO.File]::WriteAllText($tempConfig, ($config | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
 
 Push-Location $UploaderDir

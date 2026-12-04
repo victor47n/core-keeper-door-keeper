@@ -11,7 +11,8 @@ using Unity.Transforms;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
-// Auto Doors & Gates 1.4 - works with Core Keeper 1.3.1.
+// Door Keeper 1.4 (formerly Auto Doors & Gates) - works with Core Keeper 1.3.1.
+// Hands-free doors and fence gates: they open as you walk up and close behind you.
 //
 // How it works: doors and gates are opened/closed by the server (host), which replicates the
 // new variation to every client (the same thing the vanilla "use door" interaction does).
@@ -45,7 +46,10 @@ using Object = UnityEngine.Object;
 
 public class AutoDoorMod : IMod
 {
-    public const string MOD_NAME = "AutoDoors";
+    public const string MOD_NAME = "DoorKeeper";
+    // Config folder under <game config>/mods/. Kept from the earlier names so existing
+    // settings and per-world files keep working after the rename.
+    public const string CONFIG_FOLDER = "AutoDoors";
     public const string MOD_VERSION = "1.4";
 
     private World _registeredWorld;
@@ -101,7 +105,7 @@ public class AutoDoorMod : IMod
             API.Server.AddMainThreadSystem(system);
         }
         _registeredWorld = world;
-        Debug.Log($"[{MOD_NAME}] Auto doors active on the server world.");
+        Debug.Log($"[{MOD_NAME}] Hands-free doors active on the server world.");
     }
 
     private void ForgetServerWorld()
@@ -187,8 +191,8 @@ public static class AutoDoorConfig
         {
             if (_entry == null)
             {
-                _entry = API.Config.Register(AutoDoorMod.MOD_NAME, Section,
-                    "Auto Doors & Gates settings. Edit the fields inside \"value\": " +
+                _entry = API.Config.Register(AutoDoorMod.CONFIG_FOLDER, Section,
+                    "Door Keeper settings. Edit the fields inside \"value\": " +
                     "openDistance = tiles from a door that open it (default 1.5); " +
                     "closeDelay = seconds a door waits before closing (default 0.25); " +
                     "doors / gates = open doors / fence gates automatically (default true); " +
@@ -772,8 +776,8 @@ public class AutoDoorServerSystem : SystemBase
         _worldEntryResolved = true;
         try
         {
-            _worldEntry = API.Config.Register(AutoDoorMod.MOD_NAME, WorldsSection,
-                "Doors and gates Auto Doors & Gates was holding open in this world when it was last running. They are closed again when the world loads. Safe to delete.",
+            _worldEntry = API.Config.Register(AutoDoorMod.CONFIG_FOLDER, WorldsSection,
+                "Doors and gates Door Keeper was holding open in this world when it was last running. They are closed again when the world loads. Safe to delete.",
                 serverGuid.Value.ToString(), "");
             _lastPersisted = _worldEntry.Value ?? "";
             ParseTiles(_lastPersisted, _pendingRestore);

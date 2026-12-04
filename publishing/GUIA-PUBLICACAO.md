@@ -1,21 +1,23 @@
-# Publicando o Auto Doors & Gates
+# Publicando o Door Keeper
+
+O mod se chamava "Auto Doors & Gates" até a 1.3. O item da Steam (3850340728), o GUID do mod e a pasta de configuração (`mods/AutoDoors/`) continuam os mesmos depois da troca de nome.
 
 ## 0. Antes de tudo: testar no jogo
 Publicado e testado no jogo 1.3.1. Repita o teste depois de cada mudança no código.
 
 1. Rode `dotnet build tools/Check.csproj` para ver se o código ainda compila contra as DLLs do jogo.
-2. Copie a pasta `mod/` para `CoreKeeper_Data\StreamingAssets\Mods\AutoDoor` e abra o jogo (mods locais não passam pela checagem de versão).
+2. Copie a pasta `mod/` para `CoreKeeper_Data\StreamingAssets\Mods\DoorKeeper` e abra o jogo (mods locais não passam pela checagem de versão).
    Desinscreva-se do item da Steam antes, para não rodar duas cópias.
 3. Ande até uma porta de madeira e até uma porteira de cerca. Elas devem abrir a cerca de 1 bloco de distância e fechar quando você se afastar.
-4. Se algo falhar, veja o `Player.log` (em `%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\`). Ele deve ter as linhas `[AutoDoors] Loaded v1.3` e `Auto doors active on the server world`.
+4. Se algo falhar, veja o `Player.log` (em `%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\`). Ele deve ter as linhas `[DoorKeeper] Loaded v1.4` e `Hands-free doors active on the server world`.
 
-Antes de testar a versão publicada, apague a pasta `StreamingAssets\Mods\AutoDoor`. Assim não rodam duas cópias do mod ao mesmo tempo.
+Antes de testar a versão publicada, apague a pasta `StreamingAssets\Mods\DoorKeeper` (ou a antiga `AutoDoor`). Assim não rodam duas cópias do mod ao mesmo tempo.
 
 ## Arquivos
 | Arquivo | Para quê |
 |---|---|
 | `mod/` | Conteúdo do mod enviado para a Steam |
-| `dist/AutoDoorsAndGates-<versão>.zip` | O mesmo conteúdo zipado, para o passo 4 do mod.io. Gere com `.\tools\build-modio-zip.ps1` |
+| `dist/DoorKeeper-<versão>.zip` | O mesmo conteúdo zipado, para o passo 4 do mod.io. Gere com `.\tools\build-modio-zip.ps1` |
 | `publishing/cover.png` | Capa: 1280×720, abaixo de 1 MB (limite da Steam) e em 16:9 (pedido do mod.io) |
 | `publishing/upload-config.json` | Campos do envio à Steam, lidos pelo PugModUploader |
 
@@ -27,11 +29,11 @@ Endereço: https://mod.io/g/corekeeper/m/add
 ### Passo 1: Mod profile
 | Campo | Valor |
 |---|---|
-| Mod name | `Auto Doors & Gates` |
+| Mod name | `Door Keeper` |
 | Mod listing image | `publishing/cover.png` |
 | Summary | (abaixo) |
 | Homepage | em branco, ou o link da página da Steam depois de publicar |
-| Profile URL | `https://mod.io/g/corekeeper/m/auto-doors-and-gates` |
+| Profile URL | `https://mod.io/g/corekeeper/m/door-keeper` (troque o antigo `auto-doors-and-gates`; os links no README e na descrição da Steam já apontam para este) |
 | Allow comments / Allow to be added to collections | deixe marcados |
 | Description | (abaixo) |
 | Game Version | **1.3.1** |
@@ -43,15 +45,15 @@ Endereço: https://mod.io/g/corekeeper/m/add
 **Summary** (cole como está):
 
 ```
-Doors and fence gates open by themselves when you walk up to them and close once everyone has left. Works with Core Keeper 1.3.1. Only the host or server needs the mod; players who join can install it too for smoother doors online.
+Hands-free doors and fence gates: they open as you walk up and close once everyone has left. Only the host or server needs it; players who join can add it for smoother doors online. Formerly Auto Doors & Gates.
 ```
 
 **Description** (cole no editor de texto do mod.io):
 
 ```
-Doors and fence gates open automatically when you walk up to them, and close again once everyone has walked away.
+Hands-free doors and fence gates. Your doors open as you walk up to them and close again once everyone has walked away, so you never have to stop at a door again.
 
-Auto Doors & Gates is a rewrite based on the original AutoDoor mod. The host or server opens and closes the doors, so every player sees the same thing.
+Door Keeper (formerly Auto Doors & Gates) is a rewrite based on the original AutoDoor mod. It works on the doors and gates you normally open by hand; the game's powered Electrical Door is left alone. The host or server opens and closes the doors, so every player sees the same thing.
 
 Features
 - Works on every door and fence gate you can open by hand.
@@ -67,7 +69,7 @@ Who needs the mod
 - Players who join can play without it. Installing it too makes doors respond faster for them online. The mod is never required to join a world.
 
 Configuration
-After the first launch, all settings are in one file, mods/AutoDoors/cfg-settings.json in your Core Keeper save folder. Edit the fields inside "value"; changes are picked up within a few seconds.
+After the first launch, all settings are in one file, mods/AutoDoors/cfg-settings.json in your Core Keeper save folder (the folder keeps the mod's earlier name). Edit the fields inside "value"; changes are picked up within a few seconds.
 - openDistance (default 1.5): distance in tiles that opens a door.
 - closeDelay (default 0.25): seconds a door waits before closing.
 - doors (default true): open doors automatically.
@@ -94,9 +96,9 @@ Nenhuma.
 ### Passo 4: Upload file(s)
 | Campo | Valor |
 |---|---|
-| Arquivo | `dist/AutoDoorsAndGates-1.4.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
+| Arquivo | `dist/DoorKeeper-1.4.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
 | Version | `1.4` |
-| Changelog | `Smoother online play: doors open ahead of walking players, and players who join can install the mod for faster door sync. Manual door use always wins. Gates close right behind you. Doors left open when the game stopped are closed on load. All settings are now in one file, cfg-settings.json (openDistance, closeDelay, doors, gates, onlyWhenWalking). The old cfg-dist.json is no longer used.` |
+| Changelog | `Renamed to Door Keeper (formerly Auto Doors & Gates). Smoother online play: doors open ahead of walking players, and players who join can install the mod for faster door sync. Manual door use always wins. Gates close right behind you. Doors left open when the game stopped are closed on load. All settings are now in one file, cfg-settings.json (openDistance, closeDelay, doors, gates, onlyWhenWalking). The old cfg-dist.json is no longer used.` |
 
 ---
 
@@ -105,11 +107,11 @@ Na Steam, os campos ficam no `upload-config.json`, e o envio é feito pelo progr
 
 | Campo | Valor |
 |---|---|
-| Title | `Auto Doors & Gates` |
+| Title | `Door Keeper` |
 | Description | a mesma do mod.io, já formatada para a Steam |
 | Preview | `publishing/cover.png` |
 | Tags | `Script`, `Quality of Life`, `Server`, `1.3.1` |
-| Visibility | `Public` (já publicado e testado; se voltar para `Private`, o próximo envio esconde o mod) |
+| Visibility | `Private` por enquanto; troque para `Public` quando a 1.4 for aprovada (com `Private`, o envio esconde o mod) |
 
 ### Passo a passo
 1. Deixe a Steam aberta e logada na conta que tem Core Keeper.

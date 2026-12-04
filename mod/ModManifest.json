@@ -1,8 +1,8 @@
 {
     "guid": "bae882f1ae364e7fa4cde883dc570f8f",
-    "name": "AutoDoorsAndGates",
+    "name": "DoorKeeper",
     "version": "1.4",
-    "displayName": "Auto Doors & Gates",
+    "displayName": "Door Keeper",
     "skipSafetyChecks": false,
     "disableScripts": false,
     "accessesExtraAssemblies": true,

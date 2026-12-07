@@ -21,13 +21,15 @@ O Door Keeper (antigo Auto Doors & Gates) foi reescrito a partir do mod original
 [/list]
 
 [h2]Configuração[/h2]
-O jeito mais fácil é pelo jogo, em [i]Opções > Interface > Door Keeper[/i]. Se preferir, depois de abrir o jogo com o mod uma vez, cada opção também vira um arquivo na pasta [i]mods/DoorKeeper/[/i], dentro da pasta de saves do Core Keeper, com o nome [i]cfg-<opção>.json[/i] (por exemplo [i]cfg-openDistance.json[/i]). Altere o campo [i]"value"[/i]: a mudança vale em poucos segundos. (Até a versão 1.4, as opções ficavam em cfg-settings.json, e mudar esse arquivo não fazia efeito. Ele pode ser apagado.)
+O jeito mais fácil é pelo jogo, em [i]Opções > Interface > Door Keeper[/i]. Se preferir, depois de abrir o jogo com o mod uma vez, cada opção também vira um arquivo na pasta [i]mods/DoorKeeper/[/i], dentro da pasta de saves do Core Keeper ([i]cfg-<opção>.json[/i]; altere o campo [i]"value"[/i]). O jogo relê os arquivos em poucos segundos. (Antes da versão 1.5, as opções ficavam em cfg-settings.json, e mudar esse arquivo não fazia efeito. Ele pode ser apagado.)
+
+Abaixo, cada opção aparece com o nome que ela tem no menu do jogo e, entre parênteses, o nome no arquivo:
 [list]
-[*][i]openDistance[/i] (padrão 1.5): a quantos blocos de distância a porta abre.
-[*][i]closeDelay[/i] (padrão 0.25): quantos segundos a porta espera antes de fechar.
-[*][i]doors[/i] (padrão true): abre portas sozinho.
-[*][i]gates[/i] (padrão true): abre portões de cerca sozinho.
-[*][i]onlyWhenWalking[/i] (padrão false): só abre quando o jogador anda em direção à porta, não quando só está parado do lado.
+[*][b]Portas[/b] ([i]doors[/i], padrão ligado): abre as portas sozinho.
+[*][b]Porteiras[/b] ([i]gates[/i], padrão ligado): abre os portões de cerca sozinho.
+[*][b]Só ao andar até a porta[/b] ([i]onlyWhenWalking[/i], padrão desligado): só abre quando o jogador anda em direção à porta, não quando só está parado do lado.
+[*][b]Distância para abrir[/b] ([i]openDistance[/i], padrão 1.5): a quantos blocos de distância a porta abre.
+[*][b]Tempo para fechar[/b] ([i]closeDelay[/i], padrão 0.25): quantos segundos a porta espera antes de fechar.
 [/list]
 
 [h2]Compatibilidade[/h2]

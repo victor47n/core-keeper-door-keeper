@@ -10,4 +10,6 @@
 [*]Settings were ignored: edits to the old cfg-settings.json never took effect. Each setting now has its own file in [i]mods/DoorKeeper/[/i] ([i]cfg-openDistance.json[/i], [i]cfg-closeDelay.json[/i], [i]cfg-doors.json[/i], [i]cfg-gates.json[/i], [i]cfg-onlyWhenWalking.json[/i]). Edit the [i]"value"[/i] field. The old cfg-settings.json can be deleted.
 [/list]
 
+[b]Workshop page:[/b] the options are now listed with the names shown in the game menu (English and Portuguese), with the file setting in parentheses.
+
 [b]Unchanged:[/b] how doors and gates open and close, the default values, and who needs the mod (only the host or server).

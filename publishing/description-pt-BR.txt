@@ -1,0 +1,43 @@
+Portas e portões de cerca sem usar as mãos. As portas abrem quando você chega perto e fecham de novo quando todos se afastam, então você nunca mais precisa parar numa porta.
+
+O Door Keeper (antes Auto Doors & Gates) é uma reescrita baseada no mod original AutoDoor. Ele funciona nas portas e portões que você normalmente abre com a mão; a Porta elétrica do jogo fica de fora. O host ou servidor abre e fecha as portas, então todos os jogadores veem a mesma coisa.
+
+[h2]Recursos[/h2]
+[list]
+[*]Funciona em todas as portas e portões de cerca que você abre com a mão.
+[*]As portas abrem à sua frente enquanto você anda, então você nunca esbarra numa porta fechada, mesmo jogando online.
+[*]Uma porta fecha quando todos se afastam. Portões de cerca fecham logo atrás de você, então os animais têm pouco tempo para fugir.
+[*]Abrir ou fechar uma porta com a mão sempre vale: o mod deixa aquela porta em paz até todos se afastarem.
+[*]Portas que ficaram abertas porque o jogo foi fechado com você parado numa passagem são fechadas de novo quando o mundo carrega.
+[*]Portas e portões elétricos, portas trancadas ou de chave e portas que bloqueiam interação ficam de fora.
+[*]Funciona no modo solo, como host e em servidores dedicados.
+[/list]
+
+[h2]Quem precisa do mod[/h2]
+[list]
+[*][b]O host ou servidor dedicado[/b] precisa.
+[*][b]Quem entra no mundo[/b] pode jogar sem ele. Instalar também faz as portas responderem mais rápido para essa pessoa online. O mod nunca é obrigatório para entrar num mundo.
+[/list]
+
+[h2]Configuração[/h2]
+Depois da primeira execução, cada configuração tem seu próprio arquivo em [i]mods/DoorKeeper/[/i], na pasta de saves do Core Keeper, com o nome [i]cfg-<configuração>.json[/i] (por exemplo [i]cfg-openDistance.json[/i]). Edite o campo [i]"value"[/i]; as mudanças valem em poucos segundos. (Antes da 1.5, as configurações ficavam em cfg-settings.json e as edições nele eram ignoradas; esse arquivo pode ser apagado.)
+[list]
+[*][i]openDistance[/i] (padrão 1.5): distância em blocos que abre uma porta.
+[*][i]closeDelay[/i] (padrão 0.25): segundos que uma porta espera antes de fechar.
+[*][i]doors[/i] (padrão true): abrir portas automaticamente.
+[*][i]gates[/i] (padrão true): abrir portões de cerca automaticamente.
+[*][i]onlyWhenWalking[/i] (padrão false): só abrir para jogadores andando em direção à porta, não para quem está parado ao lado.
+[/list]
+
+[h2]Compatibilidade[/h2]
+[list]
+[*]Não use junto com o AutoDoor original nem com o Seamless Doors: os dois controlariam as mesmas portas.
+[*]Depois de uma atualização do jogo, confira se o mod lista a nova versão antes de relatar problemas.
+[/list]
+
+[h2]Também no mod.io[/h2]
+[url=https://mod.io/g/corekeeper/m/door-keeper]Door Keeper no mod.io[/url]
+
+[h2]Créditos[/h2]
+Baseado no mod original [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3680165412]AutoDoor[/url]. Todo o crédito pela ideia vai para o autor dele.
+Obrigado ao Seamless Doors pela ideia de marcar as portas próximas no cliente para sincronizá-las mais rápido.

@@ -1,0 +1,13 @@
+[b]1.6[/b] (Core Keeper 1.3.1)
+
+[b]New:[/b]
+[list]
+[*]Settings menu in the game: Options > Interface > Door Keeper. You can change the open distance, the close delay and the other options without editing files.
+[/list]
+
+[b]Fixed (1.5):[/b]
+[list]
+[*]Settings were ignored: edits to the old cfg-settings.json never took effect. Each setting now has its own file in [i]mods/DoorKeeper/[/i] ([i]cfg-openDistance.json[/i], [i]cfg-closeDelay.json[/i], [i]cfg-doors.json[/i], [i]cfg-gates.json[/i], [i]cfg-onlyWhenWalking.json[/i]). Edit the [i]"value"[/i] field. The old cfg-settings.json can be deleted.
+[/list]
+
+[b]Unchanged:[/b] how doors and gates open and close, the default values, and who needs the mod (only the host or server).

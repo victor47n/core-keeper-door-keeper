@@ -9,9 +9,10 @@ using Unity.Mathematics;
 using Unity.NetCode;
 using Unity.Transforms;
 using UnityEngine;
+using DoorKeeperOptions;
 using Object = UnityEngine.Object;
 
-// Door Keeper 1.4 (formerly Auto Doors & Gates) - works with Core Keeper 1.3.1.
+// Door Keeper 1.5 (formerly Auto Doors & Gates) - works with Core Keeper 1.3.1.
 // Hands-free doors and fence gates: they open as you walk up and close behind you.
 //
 // How it works: doors and gates are opened/closed by the server (host), which replicates the
@@ -48,7 +49,7 @@ public class AutoDoorMod : IMod
 {
     // Also the config folder name: <game config>/mods/DoorKeeper/.
     public const string MOD_NAME = "DoorKeeper";
-    public const string MOD_VERSION = "1.4";
+    public const string MOD_VERSION = "1.6";
 
     private World _registeredWorld;
     private World _registeredClientWorld;
@@ -66,6 +67,20 @@ public class AutoDoorMod : IMod
     {
         AutoDoorConfig.Reload();
         Debug.Log($"[{MOD_NAME}] Loaded v{MOD_VERSION} ({AutoDoorConfig.Describe()})");
+        // Options > Interface > Door Keeper. Doors are opened by the host: its settings are the ones used.
+        ModOptionsMenu.Register("Door Keeper", "Door Keeper", new[]
+        {
+            ModMenuOption.Toggle("Doors", "Portas", () => AutoDoorConfig.Doors, AutoDoorConfig.SetDoors),
+            ModMenuOption.Toggle("Fence gates", "Porteiras", () => AutoDoorConfig.Gates, AutoDoorConfig.SetGates),
+            ModMenuOption.Toggle("Only when walking in", "Só ao andar até a porta",
+                () => AutoDoorConfig.OnlyWhenWalking, AutoDoorConfig.SetOnlyWhenWalking),
+            ModMenuOption.Choice("Open distance", "Distância para abrir",
+                new[] { 1f, 1.5f, 2f, 2.5f, 3f, 4f, 5f }, "{0} tiles", "{0} blocos",
+                () => AutoDoorConfig.OpenDistance, AutoDoorConfig.SetOpenDistance),
+            ModMenuOption.Choice("Close delay", "Tempo para fechar",
+                new[] { 0f, 0.25f, 0.5f, 1f, 2f, 3f }, "{0} s", "{0} s",
+                () => AutoDoorConfig.CloseDelay, AutoDoorConfig.SetCloseDelay),
+        });
         // In case the mod is (re)loaded while the worlds already exist.
         RegisterServerSystem();
         RegisterClientSystem();
@@ -147,13 +162,16 @@ public class AutoDoorMod : IMod
 
     public void Update()
     {
+        ModOptionsMenu.Update();
     }
 }
 
-// All settings live in one file: <game config>/mods/DoorKeeper/cfg-settings.json, inside "value".
-// The file is re-read every few seconds, so changes apply without restarting the game.
-// A missing or invalid setting falls back to its default; the rest of the file still applies.
-[System.Serializable]
+// One file per setting: <game config>/mods/DoorKeeper/cfg-<setting>.json; edit its "value".
+// The files are re-read every few seconds, so changes apply without restarting the game.
+// A missing or invalid setting falls back to its default.
+// (One file per setting because the game's config API serializes "value" with JsonUtility, which
+// cannot write or read a mod-defined class there: 1.4 kept everything in cfg-settings.json and
+// every edit to it was silently ignored.)
 public class AutoDoorSettings
 {
     // Distance in tiles between a player and a door/gate center that opens it.
@@ -170,11 +188,14 @@ public class AutoDoorSettings
 public static class AutoDoorConfig
 {
     private const string Section = "cfg";
-    private const string Key = "settings";
     private const float DefaultOpenDistance = 1.5f;
     private const float DefaultCloseDelay = 0.25f;
 
-    private static IConfigEntry<AutoDoorSettings> _entry;
+    private static IConfigEntry<float> _openDistanceEntry;
+    private static IConfigEntry<float> _closeDelayEntry;
+    private static IConfigEntry<bool> _doorsEntry;
+    private static IConfigEntry<bool> _gatesEntry;
+    private static IConfigEntry<bool> _onlyWhenWalkingEntry;
 
     public static float OpenDistance { get; private set; } = DefaultOpenDistance;
     public static float CloseDelay { get; private set; } = DefaultCloseDelay;
@@ -184,26 +205,36 @@ public static class AutoDoorConfig
 
     public static void Reload()
     {
-        AutoDoorSettings settings = null;
+        AutoDoorSettings d = new AutoDoorSettings();
+        AutoDoorSettings settings = new AutoDoorSettings
+        {
+            openDistance = Read(ref _openDistanceEntry, "openDistance", d.openDistance,
+                "Tiles between a player and a door that open it (default 1.5, 0.5 to 10)."),
+            closeDelay = Read(ref _closeDelayEntry, "closeDelay", d.closeDelay,
+                "Seconds a door waits, once everyone has left, before it closes (default 0.25)."),
+            doors = Read(ref _doorsEntry, "doors", d.doors, "Open doors automatically (default true)."),
+            gates = Read(ref _gatesEntry, "gates", d.gates, "Open fence gates automatically (default true)."),
+            onlyWhenWalking = Read(ref _onlyWhenWalkingEntry, "onlyWhenWalking", d.onlyWhenWalking,
+                "Only open for players walking into the door, not standing next to it (default false)."),
+        };
+        Apply(settings);
+    }
+
+    private static T Read<T>(ref IConfigEntry<T> entry, string key, T defaultValue, string description)
+    {
         try
         {
-            if (_entry == null)
+            if (entry == null)
             {
-                _entry = API.Config.Register(AutoDoorMod.MOD_NAME, Section,
-                    "Door Keeper settings. Edit the fields inside \"value\": " +
-                    "openDistance = tiles from a door that open it (default 1.5); " +
-                    "closeDelay = seconds a door waits before closing (default 0.25); " +
-                    "doors / gates = open doors / fence gates automatically (default true); " +
-                    "onlyWhenWalking = only open for players walking into the door (default false).",
-                    Key, new AutoDoorSettings());
+                entry = API.Config.Register(AutoDoorMod.MOD_NAME, Section, description, key, defaultValue);
             }
-            settings = _entry.Value;
+            return entry.Value;
         }
         catch (System.Exception e)
         {
-            Debug.LogWarning($"[{AutoDoorMod.MOD_NAME}] Could not read cfg-settings.json, using defaults: {e.Message}");
+            Debug.LogWarning($"[{AutoDoorMod.MOD_NAME}] Could not read cfg-{key}.json, using the default: {e.Message}");
+            return defaultValue;
         }
-        Apply(settings ?? new AutoDoorSettings());
     }
 
     private static void Apply(AutoDoorSettings settings)
@@ -217,6 +248,23 @@ public static class AutoDoorConfig
         Doors = settings.doors;
         Gates = settings.gates;
         OnlyWhenWalking = settings.onlyWhenWalking;
+    }
+
+    // Used by the in-game menu: write the setting's file, then apply it right away.
+    public static void SetOpenDistance(float value) => Write(_openDistanceEntry, value);
+    public static void SetCloseDelay(float value) => Write(_closeDelayEntry, value);
+    public static void SetDoors(bool value) => Write(_doorsEntry, value);
+    public static void SetGates(bool value) => Write(_gatesEntry, value);
+    public static void SetOnlyWhenWalking(bool value) => Write(_onlyWhenWalkingEntry, value);
+
+    private static void Write<T>(IConfigEntry<T> entry, T value)
+    {
+        if (entry == null)
+        {
+            return;
+        }
+        entry.Value = value;
+        Reload();
     }
 
     public static string Describe()

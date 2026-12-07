@@ -1,7 +1,7 @@
 {
     "guid": "bae882f1ae364e7fa4cde883dc570f8f",
     "name": "DoorKeeper",
-    "version": "1.4",
+    "version": "1.6",
     "displayName": "Door Keeper",
     "skipSafetyChecks": false,
     "disableScripts": false,
@@ -9,6 +9,10 @@
     "disableHarmonyPatching": true,
     "requiredOn": 0,
     "files": [
+        {
+            "path": "Scripts/ModOptionsMenu.cs",
+            "guid": "4439097caf8a458ca3f92ccb0038d75d"
+        },
         {
             "path": "Scripts/AutoDoorMod.cs",
             "guid": "be641cdf502f479f8818af77e50fc838"

@@ -22,4 +22,13 @@
     <Compile Include="..\mod\Scripts\*.cs" />
     <Reference Include="$(GameManaged)\*.dll" Private="false" />
   </ItemGroup>
+  <!-- After compiling, check the result against Core Keeper's mod code security rules
+       (no System.Reflection, System.IO, ...): see ..\..\tools\ModSecurityCheck. -->
+  <PropertyGroup>
+    <ModSecurityCheckDir>$(MSBuildThisFileDirectory)..\..\tools\ModSecurityCheck\</ModSecurityCheckDir>
+  </PropertyGroup>
+  <Target Name="ModSecurityCheck" AfterTargets="Build">
+    <Exec Command="dotnet build &quot;$(ModSecurityCheckDir)ModSecurityCheck.csproj&quot; -nologo -v q -o &quot;$(ModSecurityCheckDir)bin\tool&quot;" StandardOutputImportance="low" />
+    <Exec Command="dotnet &quot;$(ModSecurityCheckDir)bin\tool\ModSecurityCheck.dll&quot; &quot;$(TargetPath)&quot;" />
+  </Target>
 </Project>

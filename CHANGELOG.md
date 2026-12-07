@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5 - 2026-12-06 (Core Keeper 1.3.1)
+- Fixed: settings were ignored. Edits to `cfg-settings.json` never took effect, because the game's config API cannot read a group of settings from one file.
+- Each setting now has its own file in `mods/DoorKeeper/`: `cfg-openDistance.json`, `cfg-closeDelay.json`, `cfg-doors.json`, `cfg-gates.json`, `cfg-onlyWhenWalking.json`. Edit the `"value"` field. The old `cfg-settings.json` can be deleted.
+
 ## 1.4 - 2026-12-04 (Core Keeper 1.3.1)
 - Renamed from Auto Doors & Gates to Door Keeper.
 - Smoother online play: doors open ahead of players walking towards them, so players who join no longer bump into closed doors.

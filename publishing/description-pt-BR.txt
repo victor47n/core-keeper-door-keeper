@@ -11,6 +11,7 @@ O Door Keeper (antigo Auto Doors & Gates) foi reescrito a partir do mod original
 [*]Se você fechou o jogo parado numa porta e ela ficou aberta, ela fecha sozinha na próxima vez que o mundo carregar.
 [*]Não mexe em portas e portões elétricos, portas trancadas ou que precisam de chave, nem em portas que não podem ser usadas.
 [*]Funciona jogando sozinho, hospedando um mundo e em servidor dedicado.
+[*]Para configurar dentro do jogo: [i]Opções > Interface > Door Keeper[/i].
 [/list]
 
 [h2]Quem precisa instalar[/h2]
@@ -20,7 +21,7 @@ O Door Keeper (antigo Auto Doors & Gates) foi reescrito a partir do mod original
 [/list]
 
 [h2]Configuração[/h2]
-Depois de abrir o jogo com o mod uma vez, cada opção vira um arquivo na pasta [i]mods/DoorKeeper/[/i], dentro da pasta de saves do Core Keeper, com o nome [i]cfg-<opção>.json[/i] (por exemplo [i]cfg-openDistance.json[/i]). Altere o campo [i]"value"[/i]: a mudança vale em poucos segundos. (Até a versão 1.4, as opções ficavam em cfg-settings.json, e mudar esse arquivo não fazia efeito. Ele pode ser apagado.)
+O jeito mais fácil é pelo jogo, em [i]Opções > Interface > Door Keeper[/i]. Se preferir, depois de abrir o jogo com o mod uma vez, cada opção também vira um arquivo na pasta [i]mods/DoorKeeper/[/i], dentro da pasta de saves do Core Keeper, com o nome [i]cfg-<opção>.json[/i] (por exemplo [i]cfg-openDistance.json[/i]). Altere o campo [i]"value"[/i]: a mudança vale em poucos segundos. (Até a versão 1.4, as opções ficavam em cfg-settings.json, e mudar esse arquivo não fazia efeito. Ele pode ser apagado.)
 [list]
 [*][i]openDistance[/i] (padrão 1.5): a quantos blocos de distância a porta abre.
 [*][i]closeDelay[/i] (padrão 0.25): quantos segundos a porta espera antes de fechar.

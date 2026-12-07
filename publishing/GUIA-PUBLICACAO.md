@@ -9,7 +9,7 @@ Publicado e testado no jogo 1.3.1. Repita o teste depois de cada mudança no có
 2. Copie a pasta `mod/` para `CoreKeeper_Data\StreamingAssets\Mods\DoorKeeper` e abra o jogo (mods locais não passam pela checagem de versão).
    Desinscreva-se do item da Steam antes, para não rodar duas cópias.
 3. Ande até uma porta de madeira e até uma porteira de cerca. Elas devem abrir a cerca de 1 bloco de distância e fechar quando você se afastar.
-4. Se algo falhar, veja o `Player.log` (em `%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\`). Ele deve ter as linhas `[DoorKeeper] Loaded v1.4` e `Hands-free doors active on the server world`.
+4. Se algo falhar, veja o `Player.log` (em `%USERPROFILE%\AppData\LocalLow\Pugstorm\Core Keeper\`). Ele deve ter as linhas `[DoorKeeper] Loaded v1.5` e `Hands-free doors active on the server world`.
 
 Antes de testar a versão publicada, apague a pasta `StreamingAssets\Mods\DoorKeeper` (ou a antiga `AutoDoor`). Assim não rodam duas cópias do mod ao mesmo tempo.
 
@@ -69,7 +69,7 @@ Who needs the mod
 - Players who join can play without it. Installing it too makes doors respond faster for them online. The mod is never required to join a world.
 
 Configuration
-After the first launch, all settings are in one file, mods/DoorKeeper/cfg-settings.json in your Core Keeper save folder. Edit the fields inside "value"; changes are picked up within a few seconds.
+After the first launch, each setting has its own file in mods/DoorKeeper/ in your Core Keeper save folder, named cfg-<setting>.json (for example cfg-openDistance.json). Edit the "value" field; changes are picked up within a few seconds. (Before 1.5, settings were in cfg-settings.json and edits to it were ignored; that file can be deleted.)
 - openDistance (default 1.5): distance in tiles that opens a door.
 - closeDelay (default 0.25): seconds a door waits before closing.
 - doors (default true): open doors automatically.
@@ -96,8 +96,8 @@ Nenhuma.
 ### Passo 4: Upload file(s)
 | Campo | Valor |
 |---|---|
-| Arquivo | `dist/DoorKeeper-1.4.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
-| Version | `1.4` |
+| Arquivo | `dist/DoorKeeper-1.5.zip`, gerado por `.\tools\build-modio-zip.ps1` (o `ModManifest.json` fica na raiz do zip) |
+| Version | `1.5` |
 | Changelog | a seção da versão no `CHANGELOG.md`, começando com a linha `Door Keeper <versão> (Core Keeper <versão do jogo>)` e com os itens em lista (`- `) |
 
 ---

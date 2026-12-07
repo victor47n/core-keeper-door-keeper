@@ -23,17 +23,20 @@ This is about the doors and gates you normally open by hand. The game's powered 
 - **Players who join** can play without it. Installing it too makes doors respond faster for them online (see How it works). The mod is never required to join a world.
 
 ## Configuration
-After the first launch, all settings are in one file, `mods/DoorKeeper/cfg-settings.json` in your Core Keeper save folder. Edit the fields inside `"value"`; changes are picked up within a few seconds. A missing or invalid setting falls back to its default.
+After the first launch, each setting has its own file in `mods/DoorKeeper/` in your Core Keeper save folder: `cfg-<setting>.json`. Edit its `"value"`; changes are picked up within a few seconds. An invalid value falls back to the default.
 
 ```json
-"value": {
-    "openDistance": 1.5,
-    "closeDelay": 0.25,
-    "doors": true,
-    "gates": true,
-    "onlyWhenWalking": false
+{
+    "mod": "DoorKeeper",
+    "section": "cfg",
+    "description": "Tiles between a player and a door that open it (default 1.5, 0.5 to 10).",
+    "key": "openDistance",
+    "defaultValue": 1.5,
+    "value": 2.0
 }
 ```
+
+Before 1.5 all settings were in `cfg-settings.json`, but the game's config API never read the fields inside its `"value"`, so edits were ignored. That file is no longer used and can be deleted.
 
 | Setting | Default | What it does |
 |---|---|---|
